@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>選單輸入</title>
+    <!-- 引入 LINE LIFF SDK -->
+    <script src="https://line.me"></script>
+</head>
+<body>
+    <h3>請填寫資料</h3>
+    <!-- 建立您的五個欄位 -->
+    日期：<input type="date" id="date"><br><br>
+    大分類：<select id="mainCat"><option>早餐</option><option>午餐</option></select><br><br>
+    小分類：<select id="subCat"><option>西式</option><option>中式</option></select><br><br>
+    名稱：<input type="text" id="name" placeholder="請輸入名稱"><br><br>
+    金額：<input type="number" id="price" placeholder="請輸入金額"><br><br>
+    
+    <button onclick="sendData()">確認送出</button>
+
+    <script>
+        // 初始化 LINE LIFF
+        liff.init({ liffId: "您的_LIFF_ID_填在這裡" })
+            .then(() => {
+                if (!liff.isLoggedIn()) { liff.login(); } // 未登入則導向登入
+            });
+
+        // 點擊送出按鈕的動作
+        function sendData() {
+            const date = document.getElementById('date').value;
+            const main = document.getElementById('mainCat').value;
+            const sub = document.getElementById('subCat').value;
+            const name = document.getElementById('name').value;
+            const price = document.getElementById('price').value;
+
+            // 組合出您想要的文字格式
+            const textMessage = `${date}, ${main}, ${sub}, ${name}, ${price}`;
+
+            // 將文字「代替用戶」發送到 LINE 聊天室中
+            liff.sendMessages([{
+                type: 'text',
+                text: textMessage
+            }]).then(() => {
+                liff.closeWindow(); // 發送成功後自動關閉網頁視窗
+            }).catch((err) => {
+                alert('發送失敗: ' + err);
+            });
+        }
+    </script>
+</body>
+</html>
